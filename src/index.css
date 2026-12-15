@@ -1446,10 +1446,19 @@ p {
     text-align: center;
   }
 
-  /* Buttons global */
+  /* Buttons global — allow wrapping so long labels never force horizontal overflow */
   .btn {
     padding: 0.8rem 1.5rem;
     font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Grid children may shrink below their content's min width */
+  .about-grid > *,
+  .contact-grid > *,
+  .location-content > * {
+    min-width: 0;
   }
 
   /* About */
@@ -1571,6 +1580,14 @@ p {
   .form-radio-group {
     flex-direction: column;
     gap: var(--space-sm);
+  }
+
+  form {
+    min-width: 0;
+  }
+
+  form > * {
+    min-width: 0;
   }
 
   .form-radio-label {
